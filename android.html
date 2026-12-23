@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan de Lanzamiento en Google Play Store · Guía Maestra 2026</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F6F2',
+            ink: '#111214',
+            stone: '#5C6068',
+            emeraldPrecision: '#0D7A5F',
+            amberAlert: '#B45309',
+            crimsonError: '#B91C1C',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    body {
+      background-color: #F7F6F2;
+      color: #111214;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Overlay fijo sutil de grano/ruido SVG */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      z-index: 40;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Arquitectura Double-Bezel (Doppelrand) */
+    .bezel-outer {
+      background: rgba(17, 18, 20, 0.035);
+      box-shadow: inset 0 0 0 1px rgba(17, 18, 20, 0.06);
+      padding: 0.375rem;
+      border-radius: 2rem;
+    }
+    .bezel-inner {
+      background: #FFFFFF;
+      border-radius: calc(2rem - 0.375rem);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 12px 32px -12px rgba(17, 18, 20, 0.06);
+    }
+
+    /* Micro-interacciones fluidas */
+    .fluid-transition {
+      transition: all 0.38s var(--ease-fluid);
+    }
+
+    /* Reveal con IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-fluid), transform 0.65s var(--ease-fluid);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Button-in-Button CTA */
+    .btn-in-btn .btn-circle {
+      transition: transform 0.35s var(--ease-fluid), background-color 0.35s var(--ease-fluid);
+    }
+    .btn-in-btn:hover .btn-circle {
+      transform: translateX(3px);
+    }
+
+    /* Custom Checkbox */
+    .check-box {
+      transition: all 0.25s var(--ease-fluid);
+    }
+    .check-item[data-checked="true"] .check-box {
+      background-color: #0D7A5F;
+      border-color: #0D7A5F;
+    }
+    .check-item[data-checked="true"] .check-text {
+      color: #5C6068;
+      text-decoration: line-through;
+      text-decoration-color: rgba(13, 122, 95, 0.45);
+    }
+
+    /* Scrollbar sutil para bloques de código */
+    .code-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] selection:bg-emeraldPrecision/15 selection:text-emeraldPrecision">
+
+  <!-- Textura de grano editorial -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       NAVBAR FLOTANTE "FLUID ISLAND"
+       ========================================================= -->
+  <header class="fixed top-4 md:top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl">
+    <nav class="flex items-center justify-between px-3 py-2 rounded-full backdrop-blur-xl bg-white/85 ring-1 ring-black/[0.08] shadow-[0_12px_32px_-12px_rgba(17,18,20,0.12)]">
+      <!-- Marca -->
+      <a href="#top" class="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full hover:bg-black/[0.03] fluid-transition">
+        <span class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-xs font-mono font-semibold">GP</span>
+        <span class="font-bold tracking-[-0.03em] text-sm text-ink hidden sm:inline">Play Store <span class="font-serif italic font-normal text-base text-emeraldPrecision">2026</span></span>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <div class="hidden md:flex items-center gap-1 text-xs font-medium text-stone">
+        <a href="#fase-1" class="px-2.5 py-1.5 rounded-full hover:text-ink hover:bg-black/[0.04] fluid-transition">01 Cuenta</a>
+        <a href="#fase-2" class="px-2.5 py-1.5 rounded-full hover:text-ink hover:bg-black/[0.04] fluid-transition">02 .AAB</a>
+        <a href="#fase-3" class="px-2.5 py-1.5 rounded-full hover:text-ink hover:bg-black/[0.04] fluid-transition">03 Ficha</a>
+        <a href="#fase-4" class="px-2.5 py-1.5 rounded-full hover:text-ink hover:bg-black/[0.04] fluid-transition">04 Privacidad</a>
+        <a href="#fase-5" class="px-2.5 py-1.5 rounded-full hover:text-ink hover:bg-black/[0.04] fluid-transition">05 Pruebas</a>
+        <a href="#fase-6" class="px-2.5 py-1.5 rounded-full hover:text-ink hover:bg-black/[0.04] fluid-transition">06 Rollout</a>
+        <a href="#resultado" class="px-2.5 py-1.5 rounded-full text-emeraldPrecision font-semibold hover:bg-emeraldPrecision/10 fluid-transition">Resultado</a>
+      </div>
+
+      <!-- Progreso compacto + Botón Menú Móvil -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-alabaster ring-1 ring-black/[0.06]">
+          <span class="w-2 h-2 rounded-full bg-emeraldPrecision"></span>
+          <span id="nav-progress-pct" class="font-mono text-xs font-semibold text-ink">0%</span>
+        </div>
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2 rounded-full bg-ink text-white hover:bg-ink/90 fluid-transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden mt-2 bezel-outer">
+      <div class="bezel-inner p-4 flex flex-col gap-1 text-sm font-medium">
+        <a href="#fase-1" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-alabaster flex justify-between"><span>01 · Cuenta, Identidad y DSA UE</span><span class="font-mono text-xs text-stone">→</span></a>
+        <a href="#fase-2" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-alabaster flex justify-between"><span>02 · Compilación Técnica (.AAB)</span><span class="font-mono text-xs text-stone">→</span></a>
+        <a href="#fase-3" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-alabaster flex justify-between"><span>03 · Ficha ASO y Assets Gráficos</span><span class="font-mono text-xs text-stone">→</span></a>
+        <a href="#fase-4" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-alabaster flex justify-between"><span>04 · Privacidad y Data Safety</span><span class="font-mono text-xs text-stone">→</span></a>
+        <a href="#fase-5" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-alabaster flex justify-between"><span>05 · Pruebas (12 Testers × 14 Días)</span><span class="font-mono text-xs text-stone">→</span></a>
+        <a href="#fase-6" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-alabaster flex justify-between"><span>06 · Lanzamiento Gradual y Vitals</span><span class="font-mono text-xs text-stone">→</span></a>
+        <a href="#resultado" class="mobile-link px-3 py-2.5 rounded-xl bg-emeraldPrecision/10 text-emeraldPrecision font-semibold flex justify-between"><span>Resultado Esperado + Mockup</span><span class="font-mono text-xs">★</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast de notificaciones (reemplaza alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 fluid-transition">
+    <div class="px-4 py-2.5 rounded-full bg-ink text-white text-xs font-medium shadow-xl flex items-center gap-2 ring-1 ring-white/10">
+      <span class="w-2 h-2 rounded-full bg-emeraldPrecision"></span>
+      <span id="toast-msg">Copiado al portapapeles</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL
+       ========================================================= -->
+  <main id="top" class="max-w-5xl mx-auto px-4 md:px-8 pt-28 md:pt-36 pb-24 space-y-20 md:space-y-28">
+
+    <!-- =======================================================
+         1. HERO + SELECTOR DE PERFIL + BENTO HUD
+         ======================================================= -->
+    <section class="space-y-10">
+      <div class="text-center max-w-3xl mx-auto space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white ring-1 ring-black/[0.08] shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emeraldPrecision animate-pulse"></span>
+          <span class="font-mono text-[11px] font-semibold tracking-wider uppercase text-stone">Guía Maestra · Google Play Console 2026</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.035em] leading-[1.06] text-ink">
+          Plan de lanzamiento en <span class="font-serif italic font-normal text-emeraldPrecision tracking-normal">Google Play Store</span>
+        </h1>
+
+        <p class="text-base md:text-lg text-stone leading-relaxed max-w-2xl mx-auto">
+          Hoja de ruta completa, paso a paso y sin rodeos para publicar tu aplicación Android a la primera. Incluye ejemplos copiables, laboratorio ASO en vivo y checklist guardado automáticamente en tu navegador.
+        </p>
+
+        <!-- Selector interactivo de Tipo de Cuenta -->
+        <div class="pt-3 flex flex-col items-center gap-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-stone">Selecciona tu tipo de cuenta para adaptar el plan:</span>
+          <div class="inline-flex p-1.5 rounded-full bg-black/[0.045] ring-1 ring-black/[0.07]">
+            <button id="btn-account-personal" type="button" onclick="setAccountType('personal')" class="px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold fluid-transition bg-white text-ink shadow-sm">
+              Cuenta Personal
+            </button>
+            <button id="btn-account-org" type="button" onclick="setAccountType('org')" class="px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold fluid-transition text-stone hover:text-ink">
+              Cuenta de Organización
+            </button>
+          </div>
+          <p id="account-summary-note" class="text-xs text-stone font-mono bg-white/80 px-3.5 py-1.5 rounded-full ring-1 ring-black/[0.06]">
+            25 USD · Requiere prueba cerrada de 12 testers × 14 días · Plazo: 21–28 días
+          </p>
+        </div>
+      </div>
+
+      <!-- Bento HUD de 4 Métricas Clave -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Progreso Global -->
+        <div class="bezel-outer sm:col-span-2 lg:col-span-1">
+          <div class="bezel-inner p-5 h-full flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-stone">Progreso</span>
+              <button id="btn-reset-progress" type="button" onclick="handleResetClick()" class="text-[11px] font-medium text-stone hover:text-crimsonError underline underline-offset-2 fluid-transition">
+                Reiniciar
+              </button>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="hud-done" class="text-3xl font-extrabold tracking-[-0.03em] text-ink">0</span>
+                <span id="hud-total" class="text-sm font-mono text-stone">/ 28 pasos</span>
+              </div>
+              <div class="mt-2.5 w-full h-2 rounded-full bg-alabaster overflow-hidden ring-1 ring-black/[0.05]">
+                <div id="hud-bar" class="h-full bg-emeraldPrecision rounded-full fluid-transition" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coste Único -->
+        <div class="bezel-outer">
+          <div class="bezel-inner p-5 h-full flex flex-col justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-stone">Coste de registro</span>
+            <div>
+              <p class="text-3xl font-extrabold tracking-[-0.03em] text-ink">25 <span class="text-base font-mono font-semibold text-emeraldPrecision">USD</span></p>
+              <p class="text-xs text-stone mt-1">Pago único de por vida en Google Play Console.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Target SDK -->
+        <div class="bezel-outer">
+          <div class="bezel-inner p-5 h-full flex flex-col justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-stone">Requisito Técnico</span>
+            <div>
+              <p class="text-2xl font-extrabold tracking-[-0.03em] text-ink">Android 16</p>
+              <p class="text-xs font-mono text-emeraldPrecision font-medium mt-1">targetSdk = 36 · 16 KB</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tiempo Estimado Dinámico -->
+        <div class="bezel-outer">
+          <div class="bezel-inner p-5 h-full flex flex-col justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-stone">Plazo Estimado</span>
+            <div>
+              <p id="hud-timeline" class="text-2xl font-extrabold tracking-[-0.03em] text-ink">21–28 días</p>
+              <p id="hud-timeline-sub" class="text-xs text-amberAlert font-medium mt-1">Incluye 14 días de prueba cerrada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FASE 01 · CUENTA, IDENTIDAD Y CUMPLIMIENTO UE (DSA)
+         ======================================================= -->
+    <section id="fase-1" class="scroll-mt-28 reveal space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3">
+            <span class="font-serif italic text-3xl text-emeraldPrecision">01</span>
+            <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-full bg-white ring-1 ring-black/[0.08] text-stone">Fase 1 de 6</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-[-0.03em] text-ink">Cuenta, Identidad y Cumplimiento UE (DSA)</h2>
+          <p class="text-sm md:text-base text-stone max-w-2xl">Antes de subir código, Google verifica quién eres legalmente. Un error aquí bloquea la cuenta semanas.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Checklist Fase 1 -->
+        <div class="bezel-outer lg:col-span-5">
+          <div class="bezel-inner p-6 h-full flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-emeraldPrecision"></span> Checklist de la Fase
+              </h3>
+              <ul class="space-y-3 text-sm" id="checklist-f1">
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f1-1" onclick="toggleCheck('f1-1')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="check-text text-ink leading-snug">Crear cuenta en Play Console y pagar el registro único de <strong>25 USD</strong>.</span>
+                </li>
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f1-2" onclick="toggleCheck('f1-2')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="check-text text-ink leading-snug" id="f1-2-label">Elegir <strong>Cuenta Personal</strong> (sin D-U-N-S, requiere 12 testers × 14 días).</span>
+                </li>
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f1-3" onclick="toggleCheck('f1-3')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="check-text text-ink leading-snug">Verificar identidad y domicilio con <strong>DNI/Pasaporte + factura de suministros o extracto bancario tradicional</strong>.</span>
+                </li>
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f1-4" onclick="toggleCheck('f1-4')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="check-text text-ink leading-snug">Completar la <strong>Declaración de Comerciante (DSA UE)</strong> a nivel de cuenta y de app (obligatoria si monetizas en la UE).</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Alerta de error típico -->
+            <div class="p-3.5 rounded-2xl bg-amberAlert/[0.07] border border-amberAlert/20 text-xs text-amberAlert leading-relaxed">
+              <strong class="font-semibold">Error típico:</strong> Subir extractos de neobancos (como Revolut o N26) suele provocar rechazo automático en la verificación de domicilio. Usa un banco tradicional o factura de luz/agua/internet con tu nombre exacto.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ejemplos Fase 1: Tabla Comparativa + Tarjeta DSA UE -->
+        <div class="bezel-outer lg:col-span-7">
+          <div class="bezel-inner p-6 space-y-6">
+            <!-- Comparativa -->
+            <div>
+              <h3 class="text-xs font-mono uppercase tracking-wider text-stone mb-3">Comparativa: Personal vs Organización</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="border-b border-black/[0.08] text-stone font-mono">
+                      <th class="py-2 pr-3">Criterio</th>
+                      <th class="py-2 px-3">Personal</th>
+                      <th class="py-2 pl-3">Organización</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-black/[0.06] text-ink">
+                    <tr>
+                      <td class="py-2.5 pr-3 font-semibold">Número D-U-N-S</td>
+                      <td class="py-2.5 px-3 text-stone">No requerido</td>
+                      <td class="py-2.5 pl-3 text-emeraldPrecision font-medium">Obligatorio (gratuito)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-semibold">Prueba 12 testers × 14d</td>
+                      <td class="py-2.5 px-3 text-amberAlert font-semibold">Obligatoria</td>
+                      <td class="py-2.5 pl-3 text-emeraldPrecision font-semibold">Exenta (directo a Prod.)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 pr-3 font-semibold">Datos públicos en Store</td>
+                      <td class="py-2.5 px-3 text-stone">Nombre legal + país/región</td>
+                      <td class="py-2.5 pl-3 text-stone">Razón social + dirección fiscal + teléfono</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Previsualización DSA UE -->
+            <div class="pt-2 border-t border-black/[0.06]">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-stone">Ejemplo visual · Tarjeta Pública DSA (UE)</h3>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision">Visible en ficha</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-alabaster ring-1 ring-black/[0.06] space-y-2.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-ink">Información del comerciante (UE)</span>
+                  <span class="text-[10px] font-mono text-emeraldPrecision bg-white px-2 py-0.5 rounded-full ring-1 ring-black/[0.06]">Verificado ✓</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-stone pt-1">
+                  <div><span class="text-ink font-medium">Entidad:</span> RutaFácil Labs S.L.</div>
+                  <div><span class="text-ink font-medium">Teléfono:</span> +34 930 000 123 (Verificado)</div>
+                  <div><span class="text-ink font-medium">Dirección:</span> C/ Balmes 145, 08008 Barcelona, ES</div>
+                  <div><span class="text-ink font-medium">Soporte:</span> soporte@rutafacil.app</div>
+                </div>
+                <p class="text-[11px] text-stone/80 pt-1 border-t border-black/[0.05]">
+                  Este desarrollador se ha identificado como comerciante conforme al Reglamento de Servicios Digitales (DSA) de la Unión Europea.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FASE 02 · COMPILACIÓN TÉCNICA Y FIRMA (.AAB)
+         ======================================================= -->
+    <section id="fase-2" class="scroll-mt-28 reveal space-y-6">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-3">
+          <span class="font-serif italic text-3xl text-emeraldPrecision">02</span>
+          <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-full bg-white ring-1 ring-black/[0.08] text-stone">Fase 2 de 6</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-[-0.03em] text-ink">Compilación Técnica y Firma (.AAB)</h2>
+        <p class="text-sm md:text-base text-stone max-w-2xl">Prepara el paquete de producción cumpliendo los estándares obligatorios de Android 16 (API 36) y arquitectura de 16 KB.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Checklist Fase 2 -->
+        <div class="bezel-outer lg:col-span-5">
+          <div class="bezel-inner p-6 h-full flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-emeraldPrecision"></span> Checklist Técnico
+              </h3>
+              <ul class="space-y-3 text-sm">
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f2-1" onclick="toggleCheck('f2-1')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                  <span class="check-text text-ink leading-snug">Definir un <code class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded">applicationId</code> único e inmutable (nunca podrás cambiarlo tras publicar).</span>
+                </li>
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f2-2" onclick="toggleCheck('f2-2')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                  <span class="check-text text-ink leading-snug">Fijar <code class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded">targetSdk = 36</code> (Android 16 obligatorio desde el 31 ago. 2026).</span>
+                </li>
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f2-3" onclick="toggleCheck('f2-3')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                  <span class="check-text text-ink leading-snug">Verificar compatibilidad con <strong>páginas de memoria de 16 KB</strong> si usas librerías nativas/NDK 64-bit.</span>
+                </li>
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f2-4" onclick="toggleCheck('f2-4')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                  <span class="check-text text-ink leading-snug">Activar <strong>R8 / ProGuard</strong> y guardar el archivo <code class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded">mapping.txt</code> para desofuscar crashes.</span>
+                </li>
+                <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f2-5" onclick="toggleCheck('f2-5')">
+                  <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                  <span class="check-text text-ink leading-snug">Compilar <strong>Android App Bundle (.aab)</strong>, activar Play App Signing y hacer backup del Upload Keystore.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-crimsonError/[0.06] border border-crimsonError/15 text-xs text-crimsonError leading-relaxed">
+              <strong class="font-semibold">¡No subas .APK!</strong> Google Play rechaza archivos <code class="font-mono">.apk</code> para apps nuevas. Debes subir siempre <code class="font-mono">app-release.aab</code>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ejemplos Copiables Fase 2 -->
+        <div class="bezel-outer lg:col-span-7">
+          <div class="bezel-inner p-6 flex flex-col h-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="inline-flex p-1 rounded-full bg-alabaster ring-1 ring-black/[0.06]">
+                <button type="button" onclick="switchTab('f2', 'gradle')" id="tab-f2-gradle" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ink shadow-sm fluid-transition">build.gradle.kts</button>
+                <button type="button" onclick="switchTab('f2', 'cli')" id="tab-f2-cli" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-stone hover:text-ink fluid-transition">Comandos Terminal</button>
+              </div>
+              <button type="button" onclick="copyActiveTab('f2')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-ink/85 fluid-transition">
+                <span>Copiar código</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+
+            <!-- Panel Gradle -->
+            <div id="panel-f2-gradle" class="flex-1">
+              <pre id="code-f2-gradle" class="code-scroll bg-ink text-[#E7E5E4] p-4 rounded-2xl font-mono text-xs leading-relaxed overflow-x-auto"><code>// app/build.gradle.kts
+android {
+    namespace = "com.miestudio.rutafacil"
+    compileSdk = 36 // Android 16
+
+    defaultConfig {
+        applicationId = "com.miestudio.rutafacil" // Único e inmutable
+        minSdk = 26                               // Android 8.0+ (97% dispositivos)
+        targetSdk = 36                            // Obligatorio desde ago. 2026
+        versionCode = 1                           // Incrementar en cada subida (+1)
+        versionName = "1.0.0"                     // Versión visible al usuario
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true                // Activa R8 (ofuscación + reducción)
+            isShrinkResources = true              // Elimina recursos sin usar
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            // Genera símbolos nativos para Android Vitals
+            ndk { debugSymbolLevel = "FULL" }
+        }
+    }
+}</code></pre>
+            </div>
+
+            <!-- Panel Terminal -->
+            <div id="panel-f2-cli" class="hidden flex-1">
+              <pre id="code-f2-cli" class="code-scroll bg-ink text-[#E7E5E4] p-4 rounded-2xl font-mono text-xs leading-relaxed overflow-x-auto"><code># 1. Crear Upload Keystore (guárdalo en un gestor seguro, NUNCA en Git)
+keytool -genkeypair -v -storetype PKCS12 \
+  -keystore upload-keystore.jks \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -alias upload-key
+
+# 2. Generar el Android App Bundle (.aab) firmado para Play Store
+./gradlew bundleRelease
+# Salida: app/build/outputs/bundle/release/app-release.aab
+
+# 3. Verificar alineación de páginas de 16 KB (si usas NDK/C++)
+# En Android Studio: Build > Analyze APK... > Selecciona app-release.aab
+# Comprueba que los archivos .so muestren alineación 16 KB (LOAD 0x4000).</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FASE 03 · FICHA DE STORE, TEXTOS ASO Y ASSETS GRÁFICOS
+         ======================================================= -->
+    <section id="fase-3" class="scroll-mt-28 reveal space-y-6">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-3">
+          <span class="font-serif italic text-3xl text-emeraldPrecision">03</span>
+          <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-full bg-white ring-1 ring-black/[0.08] text-stone">Fase 3 de 6</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-[-0.03em] text-ink">Ficha de Store, Textos ASO y Assets Gráficos</h2>
+        <p class="text-sm md:text-base text-stone max-w-2xl">Tu escaparate en Google Play. Prueba tus textos en vivo: cualquier cambio aquí actualiza automáticamente el mockup final de la tienda.</p>
+      </div>
+
+      <!-- Checklist compacto horizontal -->
+      <div class="bezel-outer">
+        <div class="bezel-inner p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="check-item flex items-start gap-2.5 cursor-pointer select-none" data-id="f3-1" onclick="toggleCheck('f3-1')">
+              <span class="check-box mt-0.5 w-4 h-4 shrink-0 rounded border border-black/20 flex items-center justify-center text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+              <span class="check-text text-ink">Título (≤30), Breve (≤80) y Completa (≤4000) sin palabras prohibidas.</span>
+            </div>
+            <div class="check-item flex items-start gap-2.5 cursor-pointer select-none" data-id="f3-2" onclick="toggleCheck('f3-2')">
+              <span class="check-box mt-0.5 w-4 h-4 shrink-0 rounded border border-black/20 flex items-center justify-center text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+              <span class="check-text text-ink">Icono <code class="font-mono">512×512</code> PNG 32-bit + Gráfico funciones <code class="font-mono">1024×500</code> sin alfa.</span>
+            </div>
+            <div class="check-item flex items-start gap-2.5 cursor-pointer select-none" data-id="f3-3" onclick="toggleCheck('f3-3')">
+              <span class="check-box mt-0.5 w-4 h-4 shrink-0 rounded border border-black/20 flex items-center justify-center text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+              <span class="check-text text-ink">De 2 a 8 capturas de teléfono (<code class="font-mono">1080×1920</code> o <code class="font-mono">1920×1080</code>).</span>
+            </div>
+            <div class="check-item flex items-start gap-2.5 cursor-pointer select-none" data-id="f3-4" onclick="toggleCheck('f3-4')">
+              <span class="check-box mt-0.5 w-4 h-4 shrink-0 rounded border border-black/20 flex items-center justify-center text-white"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+              <span class="check-text text-ink">Categoría, etiquetas (máx. 5) y email de soporte público.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Herramienta 1: Laboratorio ASO en vivo -->
+      <div class="bezel-outer">
+        <div class="bezel-inner p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-ink">Laboratorio ASO en Vivo</h3>
+              <p class="text-xs text-stone">Edita los textos y comprueba al instante si cumplen las políticas de metadatos de Google Play.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="loadAsoPreset('bad')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-crimsonError/10 text-crimsonError hover:bg-crimsonError/15 fluid-transition">
+                Probar ejemplo con errores
+              </button>
+              <button type="button" onclick="loadAsoPreset('good')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emeraldPrecision/10 text-emeraldPrecision hover:bg-emeraldPrecision/15 fluid-transition">
+                Restaurar ejemplo óptimo
+              </button>
+            </div>
+          </div>
+
+          <!-- Alertas del detector -->
+          <div id="aso-alerts" class="hidden p-3.5 rounded-2xl bg-crimsonError/[0.07] border border-crimsonError/20 text-xs text-crimsonError space-y-1"></div>
+          <div id="aso-ok" class="p-3 rounded-2xl bg-emeraldPrecision/[0.07] border border-emeraldPrecision/20 text-xs text-emeraldPrecision flex items-center gap-2">
+            <span class="font-bold">✓ Metadatos limpios:</span> Sin palabras promocionales prohibidas, emojis ni abuso de mayúsculas.
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Título -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="aso-title" class="font-semibold text-ink">Título de la app</label>
+                <span id="count-title" class="font-mono text-stone">24 / 30</span>
+              </div>
+              <input id="aso-title" type="text" value="RutaFácil: Mapas Offline" oninput="evaluateAso()" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster ring-1 ring-black/[0.08] text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emeraldPrecision" />
+            </div>
+
+            <!-- Descripción breve -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="aso-short" class="font-semibold text-ink">Descripción breve</label>
+                <span id="count-short" class="font-mono text-stone">69 / 80</span>
+              </div>
+              <input id="aso-short" type="text" value="Planifica rutas a pie sin cobertura y guarda tus trayectos favoritos." oninput="evaluateAso()" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster ring-1 ring-black/[0.08] text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emeraldPrecision" />
+            </div>
+          </div>
+
+          <!-- Descripción completa -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="aso-full" class="font-semibold text-ink">Descripción completa</label>
+              <span id="count-full" class="font-mono text-stone">0 / 4000</span>
+            </div>
+            <textarea id="aso-full" rows="4" oninput="evaluateAso()" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster ring-1 ring-black/[0.08] text-sm text-ink leading-relaxed focus:outline-none focus:ring-2 focus:ring-emeraldPrecision">Explora senderos y ciudades con mapas vectoriales descargables que funcionan 100% sin conexión a internet.
+
+Funciones principales:
+• Navegación paso a paso con GPS sin consumir datos móviles.
+• Importación y exportación de archivos GPX con perfil de elevación.
+• Modo ahorro de batería optimizado para travesías largas.
+• Sincronización privada opcional entre tus dispositivos.</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Herramienta 2: Blueprint Visual de Assets Gráficos -->
+      <div class="bezel-outer">
+        <div class="bezel-inner p-6 space-y-5">
+          <div>
+            <h3 class="text-base font-bold text-ink">Blueprint Visual de Assets Gráficos</h3>
+            <p class="text-xs text-stone">Proporciones reales y zonas seguras para evitar recortes automáticos en Google Play.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+            <!-- 1. Icono 512x512 -->
+            <div class="space-y-3">
+              <div class="aspect-square max-w-[190px] mx-auto relative bg-alabaster rounded-2xl p-4 ring-1 ring-black/[0.07] flex items-center justify-center">
+                <!-- Cuadrado real 512x512 -->
+                <div class="w-full h-full bg-emeraldPrecision/15 border border-dashed border-emeraldPrecision/50 relative flex items-center justify-center">
+                  <!-- Máscara automática de Play Store (~30% radius) -->
+                  <div class="w-full h-full rounded-[22%] bg-emeraldPrecision flex items-center justify-center shadow-inner relative">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                    </svg>
+                    <span class="absolute bottom-1.5 text-[9px] font-mono text-white/85">Máscara Play ~30%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-xs space-y-1">
+                <p class="font-bold text-ink">1. Icono · <span class="font-mono text-emeraldPrecision">512 × 512 px</span></p>
+                <p class="text-stone">PNG 32-bit con alfa · Máx. 1 MB. Sube el diseño cuadrado completo: Google aplica las esquinas redondeadas y sombra automáticamente.</p>
+              </div>
+            </div>
+
+            <!-- 2. Gráfico de funciones 1024x500 -->
+            <div class="space-y-3">
+              <div class="aspect-[1024/500] w-full bg-ink rounded-xl p-3 relative overflow-hidden flex items-center justify-center ring-1 ring-black/10">
+                <!-- Zona segura punteada -->
+                <div class="w-[74%] h-[68%] border border-dashed border-emeraldPrecision/80 rounded-lg flex flex-col items-center justify-center text-center px-2 bg-emeraldPrecision/10">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-emeraldPrecision">Zona Segura Central</span>
+                  <span class="text-xs font-bold text-white mt-0.5">RutaFácil Offline</span>
+                </div>
+                <span class="absolute top-1.5 right-2 text-[9px] font-mono text-white/50">1024×500</span>
+              </div>
+              <div class="text-xs space-y-1">
+                <p class="font-bold text-ink">2. Gráfico de funciones · <span class="font-mono text-emeraldPrecision">1024 × 500 px</span></p>
+                <p class="text-stone">PNG/JPG 24-bit <strong>SIN transparencia</strong> · Máx. 15 MB. Obligatorio. Mantén texto y logos dentro de la zona segura central.</p>
+              </div>
+            </div>
+
+            <!-- 3. Capturas Móvil 1080x1920 -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-center gap-2.5 py-2">
+                <div class="w-16 aspect-[9/16] rounded-xl bg-alabaster ring-1 ring-black/15 p-1.5 flex flex-col justify-between">
+                  <div class="h-1.5 w-8 mx-auto rounded-full bg-black/10"></div>
+                  <div class="space-y-1">
+                    <div class="h-8 rounded-md bg-emeraldPrecision/20"></div>
+                    <div class="h-2 w-10 rounded bg-black/10"></div>
+                  </div>
+                  <span class="text-[8px] font-mono text-center text-stone">1 / 8</span>
+                </div>
+                <div class="w-16 aspect-[9/16] rounded-xl bg-alabaster ring-1 ring-black/15 p-1.5 flex flex-col justify-between">
+                  <div class="h-1.5 w-8 mx-auto rounded-full bg-black/10"></div>
+                  <div class="space-y-1">
+                    <div class="h-8 rounded-md bg-ink/10"></div>
+                    <div class="h-2 w-10 rounded bg-black/10"></div>
+                  </div>
+                  <span class="text-[8px] font-mono text-center text-stone">2 / 8</span>
+                </div>
+              </div>
+              <div class="text-xs space-y-1">
+                <p class="font-bold text-ink">3. Capturas Móvil · <span class="font-mono text-emeraldPrecision">1080 × 1920 px</span></p>
+                <p class="text-stone">Mín. 2, máx. 8 capturas · 9:16 o 16:9 · PNG/JPG sin alfa (máx. 8 MB c/u). Muestra interfaz real sin marcos engañosos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FASE 04 · PRIVACIDAD, SEGURIDAD DE DATOS Y POLÍTICAS
+         ======================================================= -->
+    <section id="fase-4" class="scroll-mt-28 reveal space-y-6">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-3">
+          <span class="font-serif italic text-3xl text-emeraldPrecision">04</span>
+          <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-full bg-white ring-1 ring-black/[0.08] text-stone">Fase 4 de 6</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-[-0.03em] text-ink">Privacidad, Seguridad de Datos y Políticas</h2>
+        <p class="text-sm md:text-base text-stone max-w-2xl">El 60% de los rechazos ocurren aquí: formularios incompletos, credenciales de prueba que fallan o falta de enlace web para eliminar la cuenta.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Checklist Fase 4 -->
+        <div class="bezel-outer lg:col-span-5">
+          <div class="bezel-inner p-6 h-full space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-emeraldPrecision"></span> Checklist Legal y Políticas
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f4-1" onclick="toggleCheck('f4-1')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Publicar <strong>Política de Privacidad</strong> en URL HTTPS pública y estable (sin PDF ni login).</span>
+              </li>
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f4-2" onclick="toggleCheck('f4-2')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Completar <strong>Seguridad de los Datos (Data Safety)</strong> (obligatorio incluso si no recoges datos).</span>
+              </li>
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f4-3" onclick="toggleCheck('f4-3')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Implementar <strong>Eliminación de Cuenta</strong> in-app + URL web pública independiente (si hay registro).</span>
+              </li>
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f4-4" onclick="toggleCheck('f4-4')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Completar cuestionario <strong>IARC</strong> (PEGI/ESRB) y declarar <strong>Audiencia Objetivo</strong> (cuidado con &lt;13 años).</span>
+              </li>
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f4-5" onclick="toggleCheck('f4-5')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Añadir credenciales demo en <strong>Acceso a la app</strong> (si hay login) y declarar anuncios/finanzas/salud.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ejemplos Interactivos Fase 4 -->
+        <div class="bezel-outer lg:col-span-7">
+          <div class="bezel-inner p-6 flex flex-col h-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="inline-flex flex-wrap p-1 rounded-2xl bg-alabaster ring-1 ring-black/[0.06] gap-1">
+                <button type="button" onclick="switchTab('f4', 'access')" id="tab-f4-access" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-ink shadow-sm fluid-transition">App Access</button>
+                <button type="button" onclick="switchTab('f4', 'delete')" id="tab-f4-delete" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-stone hover:text-ink fluid-transition">/eliminar-cuenta</button>
+                <button type="button" onclick="switchTab('f4', 'safety')" id="tab-f4-safety" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-stone hover:text-ink fluid-transition">Matriz Data Safety</button>
+              </div>
+              <button id="copy-btn-f4" type="button" onclick="copyActiveTab('f4')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-ink/85 fluid-transition">
+                <span>Copiar</span>
+              </button>
+            </div>
+
+            <!-- Pestaña 1: App Access -->
+            <div id="panel-f4-access">
+              <pre id="code-f4-access" class="code-scroll bg-alabaster text-ink p-4 rounded-2xl font-mono text-xs leading-relaxed overflow-x-auto ring-1 ring-black/[0.06]">Nombre de instrucciones: Acceso Revisor Google Play
+Usuario / Email: reviewer.play@rutafacil.app
+Contraseña: PlayReview#2026!
+Código 2FA fijo (bypass demo): 482910
+
+Pasos para el revisor:
+1. Pulsa "Iniciar sesión con correo" en la pantalla inicial.
+2. Introduce el correo y contraseña indicados arriba.
+3. Si solicita código de verificación, introduce 482910.
+4. La cuenta ya tiene 2 rutas precargadas y suscripción Pro activa para probar todas las funciones.</pre>
+            </div>
+
+            <!-- Pestaña 2: /eliminar-cuenta -->
+            <div id="panel-f4-delete" class="hidden">
+              <pre id="code-f4-delete" class="code-scroll bg-alabaster text-ink p-4 rounded-2xl font-mono text-xs leading-relaxed overflow-x-auto ring-1 ring-black/[0.06]">URL: https://rutafacil.app/eliminar-cuenta
+
+Eliminación de cuenta — RutaFácil: Mapas Offline (RutaFácil Labs S.L.)
+
+Cómo solicitar la eliminación SIN reinstalar la app:
+1. Envía un correo desde tu email registrado a privacidad@rutafacil.app con el asunto "Eliminar cuenta" o completa el formulario web en esta página.
+2. Confirmaremos tu identidad y procesaremos la baja en un máximo de 7 días.
+
+Datos que se eliminan permanentemente:
+- Perfil de usuario, email, rutas guardadas y favoritos.
+
+Datos retenidos por obligación legal:
+- Facturas de compras in-app (retenidas 5 años por normativa fiscal, sin uso comercial).</pre>
+            </div>
+
+            <!-- Pestaña 3: Matriz Data Safety -->
+            <div id="panel-f4-safety" class="hidden overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-black/[0.08] text-stone font-mono">
+                    <th class="py-2 pr-2">Escenario</th>
+                    <th class="py-2 px-2">Recogidos</th>
+                    <th class="py-2 px-2">Compartidos</th>
+                    <th class="py-2 pl-2">Cifrado HTTPS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/[0.06] text-ink">
+                  <tr>
+                    <td class="py-2.5 pr-2 font-semibold">100% Offline</td>
+                    <td class="py-2.5 px-2 text-emeraldPrecision">No</td>
+                    <td class="py-2.5 px-2 text-emeraldPrecision">No</td>
+                    <td class="py-2.5 pl-2 text-stone">N/A</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-2 font-semibold">Firebase Analytics</td>
+                    <td class="py-2.5 px-2">Sí (Actividad app, IDs dispositivo, Crashes)</td>
+                    <td class="py-2.5 px-2 text-stone">No (solo proveedor)</td>
+                    <td class="py-2.5 pl-2 text-emeraldPrecision font-medium">Sí</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-2 font-semibold">Login + Pagos</td>
+                    <td class="py-2.5 px-2">Sí (Email, Nombre, Historial compras)</td>
+                    <td class="py-2.5 px-2 text-amberAlert">Solo si usas Ads SDK</td>
+                    <td class="py-2.5 pl-2 text-emeraldPrecision font-medium">Sí</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FASE 05 · PISTAS DE PRUEBA Y PRUEBA CERRADA (12×14)
+         ======================================================= -->
+    <section id="fase-5" class="scroll-mt-28 reveal space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3">
+            <span class="font-serif italic text-3xl text-emeraldPrecision">05</span>
+            <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-full bg-white ring-1 ring-black/[0.08] text-stone">Fase 5 de 6</span>
+            <span id="badge-f5-req" class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-amberAlert/10 text-amberAlert">Obligatoria en Cuenta Personal</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-[-0.03em] text-ink">Pistas de Prueba y Prueba Cerrada (12 Testers × 14 Días)</h2>
+          <p class="text-sm md:text-base text-stone max-w-2xl">El mayor filtro de Google Play para cuentas personales nuevas. Sigue este flujo para desbloquear el botón de Producción a la primera.</p>
+        </div>
+      </div>
+
+      <!-- Flujo visual de 3 pasos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bezel-outer">
+          <div class="bezel-inner p-5 space-y-1.5">
+            <span class="font-mono text-[11px] text-emeraldPrecision font-semibold">PASO 1 · OPCIONAL</span>
+            <h3 class="font-bold text-sm text-ink">Prueba Interna</h3>
+            <p class="text-xs text-stone">Hasta 100 testers. Sin revisión de Google (disponible en minutos). Ideal para verificar que tu <code class="font-mono">.aab</code> instala y arranca bien.</p>
+          </div>
+        </div>
+        <div class="bezel-outer">
+          <div class="bezel-inner p-5 space-y-1.5">
+            <span id="f5-card2-tag" class="font-mono text-[11px] text-amberAlert font-semibold">PASO 2 · OBLIGATORIO (PERSONAL)</span>
+            <h3 class="font-bold text-sm text-ink">Prueba Cerrada (12 × 14 días)</h3>
+            <p class="text-xs text-stone">Mínimo <strong>12 testers reales</strong> inscritos durante <strong>14 días consecutivos</strong>. Consejo: recluta <strong>16–20 personas</strong> por si alguien desinstala.</p>
+          </div>
+        </div>
+        <div class="bezel-outer">
+          <div class="bezel-inner p-5 space-y-1.5">
+            <span class="font-mono text-[11px] text-emeraldPrecision font-semibold">PASO 3 · DESBLOQUEO</span>
+            <h3 class="font-bold text-sm text-ink">Acceso a Producción</h3>
+            <p class="text-xs text-stone">Al día 14 se habilita el formulario de solicitud. Google revisa manualmente tus respuestas en 2–7 días antes de aprobar Producción.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Checklist Fase 5 -->
+        <div class="bezel-outer lg:col-span-5">
+          <div class="bezel-inner p-6 h-full space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-emeraldPrecision"></span> Checklist de Pruebas
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f5-1" onclick="toggleCheck('f5-1')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Subir el <code class="font-mono text-xs bg-alabaster px-1 rounded">.aab</code> a Prueba Interna y validar instalación real en tu móvil.</span>
+              </li>
+              <li id="item-f5-2" class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f5-2" onclick="toggleCheck('f5-2')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Reclutar <strong>16–20 testers reales</strong> (móviles físicos y redes distintas) y mantener ≥12 activos 14 días.</span>
+              </li>
+              <li id="item-f5-3" class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f5-3" onclick="toggleCheck('f5-3')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Subir al menos <strong>1 actualización (.aab v1.0.1)</strong> durante la prueba cerrada aplicando feedback real.</span>
+              </li>
+              <li id="item-f5-4" class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f5-4" onclick="toggleCheck('f5-4')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Enviar el <strong>Formulario de Acceso a Producción</strong> detallando cambios y mejoras aplicadas.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Plantillas Copiables Fase 5 -->
+        <div class="bezel-outer lg:col-span-7">
+          <div class="bezel-inner p-6 flex flex-col h-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="inline-flex p-1 rounded-full bg-alabaster ring-1 ring-black/[0.06]">
+                <button type="button" onclick="switchTab('f5', 'recruit')" id="tab-f5-recruit" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ink shadow-sm fluid-transition">Mensaje Reclutamiento</button>
+                <button type="button" onclick="switchTab('f5', 'prodform')" id="tab-f5-prodform" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-stone hover:text-ink fluid-transition">Formulario Producción</button>
+              </div>
+              <button type="button" onclick="copyActiveTab('f5')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-ink/85 fluid-transition">
+                <span>Copiar plantilla</span>
+              </button>
+            </div>
+
+            <div id="panel-f5-recruit">
+              <pre id="code-f5-recruit" class="code-scroll bg-alabaster text-ink p-4 rounded-2xl font-mono text-xs leading-relaxed overflow-x-auto ring-1 ring-black/[0.06]">¡Hola! Estoy a punto de publicar mi app "RutaFácil" en Google Play y necesito 12 testers durante 14 días. ¿Me echas una mano? Solo toma 2 minutos:
+
+1. Pásame el correo de tu cuenta de Google Play para añadirte.
+2. Cuando te avise, pulsa este enlace: https://play.google.com/apps/testing/com.miestudio.rutafacil
+3. Pulsa "Convertirse en tester" y descárgala desde Play Store.
+4. Por favor, ábrela 1 minuto cada 2-3 días y NO la desinstales durante 14 días.
+
+¡Cualquier fallo o sugerencia que veas me ayuda muchísimo! Mil gracias.</pre>
+            </div>
+
+            <div id="panel-f5-prodform" class="hidden">
+              <pre id="code-f5-prodform" class="code-scroll bg-alabaster text-ink p-4 rounded-2xl font-mono text-xs leading-relaxed overflow-x-auto ring-1 ring-black/[0.06]">1. ¿Cómo reclutaste a los testers y cómo fue su participación?
+Reclutamos a 18 usuarios reales (amigos y miembros de un club local de senderismo) con distintos modelos Android (Samsung, Pixel y Xiaomi). 15 completaron los 14 días probando descarga de mapas offline, GPS en segundo plano y exportación GPX.
+
+2. ¿Qué comentarios recibiste?
+Dos testers reportaron que el botón de "Guardar ruta" quedaba parcialmente tapado en pantallas pequeñas y otro pidió un aviso claro antes de descargar mapas grandes usando datos móviles.
+
+3. ¿Qué cambios aplicaste en la app?
+Publicamos la versión 1.0.1 (versionCode 2) ajustando los márgenes seguros (edge-to-edge), añadiendo un diálogo de confirmación para descargas con datos móviles y corrigiendo un cierre inesperado al rotar el mapa.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FASE 06 · LANZAMIENTO GRADUAL Y SALUD POST-LANZAMIENTO
+         ======================================================= -->
+    <section id="fase-6" class="scroll-mt-28 reveal space-y-6">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-3">
+          <span class="font-serif italic text-3xl text-emeraldPrecision">06</span>
+          <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded-full bg-white ring-1 ring-black/[0.08] text-stone">Fase 6 de 6</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-[-0.03em] text-ink">Lanzamiento Gradual (Staged Rollout) y Android Vitals</h2>
+        <p class="text-sm md:text-base text-stone max-w-2xl">Nunca lances al 100% el primer día. Despliega de forma escalonada para detectar fallos reales antes de que afecten a tu valoración.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Checklist Fase 6 -->
+        <div class="bezel-outer lg:col-span-5">
+          <div class="bezel-inner p-6 h-full space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-emeraldPrecision"></span> Checklist de Despliegue
+            </h3>
+            <ul class="space-y-3 text-sm">
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f6-1" onclick="toggleCheck('f6-1')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Revisar el <strong>Informe previo al lanzamiento (Pre-launch Report)</strong> en dispositivos reales de Google.</span>
+              </li>
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f6-2" onclick="toggleCheck('f6-2')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Promocionar la versión validada a <strong>Producción</strong> activando <strong>Lanzamiento Gradual al 10%</strong>.</span>
+              </li>
+              <li class="check-item flex items-start gap-3 cursor-pointer select-none" data-id="f6-3" onclick="toggleCheck('f6-3')">
+                <span class="check-box mt-0.5 w-5 h-5 shrink-0 rounded-md border border-black/20 flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                <span class="check-text text-ink leading-snug">Escalar a <strong>25% → 50% → 100%</strong> monitorizando Android Vitals durante 7 días.</span>
+              </li>
+            </ul>
+
+            <!-- Umbrales Android Vitals -->
+            <div class="pt-3 border-t border-black/[0.06] space-y-2.5">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-stone">Umbrales Rojos de Android Vitals</span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-xl bg-alabaster ring-1 ring-black/[0.06]">
+                  <p class="text-[11px] text-stone">Crashes percibidos</p>
+                  <p class="font-mono text-base font-bold text-emeraldPrecision">&lt; 1.09%</p>
+                </div>
+                <div class="p-3 rounded-xl bg-alabaster ring-1 ring-black/[0.06]">
+                  <p class="text-[11px] text-stone">Tasa ANR (bloqueos)</p>
+                  <p class="font-mono text-base font-bold text-emeraldPrecision">&lt; 0.47%</p>
+                </div>
+              </div>
+              <p class="text-[11px] text-crimsonError leading-relaxed">
+                <strong>Protocolo de emergencia:</strong> Si superas cualquiera de estos dos umbrales, pulsa <em>"Detener lanzamiento"</em> en Play Console, corrige el crash y sube una nueva versión antes de reanudar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Interactivo Rollout Día 1 a Día 7 -->
+        <div class="bezel-outer lg:col-span-7">
+          <div class="bezel-inner p-6 h-full flex flex-col justify-between space-y-5">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-ink">Plan de Despliegue Gradual (Día 1 al Día 7)</h3>
+              <p class="text-xs text-stone mt-1">Pulsa cada etapa para ver qué comprobar antes de subir el porcentaje.</p>
+            </div>
+
+            <!-- Botones de etapa -->
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="selectRollout(0)" id="rollout-btn-0" class="p-3 rounded-2xl bg-ink text-white text-center fluid-transition">
+                <span class="block font-mono text-[10px] opacity-75">DÍA 1</span>
+                <span class="block font-extrabold text-lg">10%</span>
+              </button>
+              <button type="button" onclick="selectRollout(1)" id="rollout-btn-1" class="p-3 rounded-2xl bg-alabaster text-ink ring-1 ring-black/[0.06] hover:bg-black/[0.04] text-center fluid-transition">
+                <span class="block font-mono text-[10px] text-stone">DÍA 3</span>
+                <span class="block font-extrabold text-lg">25%</span>
+              </button>
+              <button type="button" onclick="selectRollout(2)" id="rollout-btn-2" class="p-3 rounded-2xl bg-alabaster text-ink ring-1 ring-black/[0.06] hover:bg-black/[0.04] text-center fluid-transition">
+                <span class="block font-mono text-[10px] text-stone">DÍA 5</span>
+                <span class="block font-extrabold text-lg">50%</span>
+              </button>
+              <button type="button" onclick="selectRollout(3)" id="rollout-btn-3" class="p-3 rounded-2xl bg-alabaster text-ink ring-1 ring-black/[0.06] hover:bg-black/[0.04] text-center fluid-transition">
+                <span class="block font-mono text-[10px] text-stone">DÍA 7</span>
+                <span class="block font-extrabold text-lg">100%</span>
+              </button>
+            </div>
+
+            <!-- Detalle dinámico de la etapa -->
+            <div id="rollout-detail" class="p-5 rounded-2xl bg-alabaster ring-1 ring-black/[0.06] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span id="rollout-title" class="font-bold text-sm text-ink">Día 1 · Despliegue inicial al 10%</span>
+                <span id="rollout-badge" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision">Validación en vivo</span>
+              </div>
+              <p id="rollout-desc" class="text-xs text-stone leading-relaxed">
+                Verifica que los pagos in-app, el inicio de sesión y las notificaciones funcionan en dispositivos reales fuera de tu entorno de prueba. Revisa Crashlytics y Android Vitals a las 24 horas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECCIÓN FINAL · RESULTADO ESPERADO + MOCKUP INTERACTIVO
+         ======================================================= -->
+    <section id="resultado" class="scroll-mt-28 reveal space-y-8 pt-6">
+      <div class="space-y-2">
+        <span class="font-mono text-xs uppercase tracking-wider text-emeraldPrecision font-semibold">Resultado Esperado con este Plan</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-[-0.03em] text-ink">
+          Tu app publicada, verificada y <span class="font-serif italic font-normal text-emeraldPrecision">lista para escalar</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Izquierda: Los 5 Hitos Concretos -->
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="bezel-outer">
+            <div class="bezel-inner p-4 flex items-start gap-3.5">
+              <span class="w-7 h-7 shrink-0 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision font-mono text-xs font-bold flex items-center justify-center">01</span>
+              <div>
+                <h3 class="text-sm font-bold text-ink">Cuenta verificada y blindada legalmente</h3>
+                <p class="text-xs text-stone mt-0.5">Identidad aprobada sin bloqueos y Declaración de Comerciante (DSA UE) visible correctamente.</p>
+              </div>
+            </div>
+          </div>
+          <div class="bezel-outer">
+            <div class="bezel-inner p-4 flex items-start gap-3.5">
+              <span class="w-7 h-7 shrink-0 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision font-mono text-xs font-bold flex items-center justify-center">02</span>
+              <div>
+                <h3 class="text-sm font-bold text-ink">Binario .aab moderno y optimizado</h3>
+                <p class="text-xs text-stone mt-0.5">Cumpliendo Android 16 (API 36), páginas de 16 KB, R8 activo y firma segura con Play App Signing.</p>
+              </div>
+            </div>
+          </div>
+          <div class="bezel-outer">
+            <div class="bezel-inner p-4 flex items-start gap-3.5">
+              <span class="w-7 h-7 shrink-0 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision font-mono text-xs font-bold flex items-center justify-center">03</span>
+              <div>
+                <h3 class="text-sm font-bold text-ink">Ficha Play Store aprobada a la primera</h3>
+                <p class="text-xs text-stone mt-0.5">Metadatos ASO limpios, assets en medidas exactas, Data Safety completo y URL de eliminación activa.</p>
+              </div>
+            </div>
+          </div>
+          <div class="bezel-outer">
+            <div class="bezel-inner p-4 flex items-start gap-3.5">
+              <span class="w-7 h-7 shrink-0 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision font-mono text-xs font-bold flex items-center justify-center">04</span>
+              <div>
+                <h3 class="text-sm font-bold text-ink">Acceso a Producción desbloqueado</h3>
+                <p class="text-xs text-stone mt-0.5">Prueba cerrada de 12 testers × 14 días superada (o exenta vía D-U-N-S en cuenta de Organización).</p>
+              </div>
+            </div>
+          </div>
+          <div class="bezel-outer">
+            <div class="bezel-inner p-4 flex items-start gap-3.5">
+              <span class="w-7 h-7 shrink-0 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision font-mono text-xs font-bold flex items-center justify-center">05</span>
+              <div>
+                <h3 class="text-sm font-bold text-ink">Despliegue seguro al 100% con Vitals en verde</h3>
+                <p class="text-xs text-stone mt-0.5">Crashes &lt; 1.09%, ANR &lt; 0.47% y telemetría desofuscada lista para futuras actualizaciones.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Mockup Interactivo de Google Play Store -->
+        <div class="lg:col-span-6">
+          <div class="bezel-outer max-w-sm mx-auto">
+            <div class="bezel-inner p-4 space-y-4">
+              <!-- Barra superior teléfono -->
+              <div class="flex items-center justify-between text-[10px] font-mono text-stone px-1">
+                <span>9:41</span>
+                <span class="px-2 py-0.5 rounded-full bg-alabaster text-ink">Google Play · Vista en vivo</span>
+                <span>5G 100%</span>
+              </div>
+
+              <!-- Cabecera de la App -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-16 h-16 shrink-0 rounded-[22%] bg-emeraldPrecision flex items-center justify-center shadow-md">
+                  <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h4 id="mock-title" class="font-bold text-base text-ink leading-tight truncate">RutaFácil: Mapas Offline</h4>
+                  <p class="text-xs text-emeraldPrecision font-medium mt-0.5">RutaFácil Labs S.L. ✓</p>
+                  <p class="text-[11px] text-stone mt-0.5">Sin anuncios · Compras en la app</p>
+                </div>
+              </div>
+
+              <!-- Badges -->
+              <div class="grid grid-cols-3 divide-x divide-black/[0.08] text-center py-2 bg-alabaster rounded-xl">
+                <div>
+                  <p class="text-xs font-bold text-ink">4.8 ★</p>
+                  <p class="text-[10px] text-stone">Valoración</p>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-ink">PEGI 3</p>
+                  <p class="text-[10px] text-stone">IARC</p>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-ink">18 MB</p>
+                  <p class="text-[10px] text-stone">.AAB opt.</p>
+                </div>
+              </div>
+
+              <!-- Botón Instalar -->
+              <button type="button" onclick="showToast('Simulación: tu app ya es instalable en todo el mundo')" class="btn-in-btn w-full py-2.5 px-4 rounded-full bg-emeraldPrecision text-white text-xs font-semibold flex items-center justify-between shadow-sm hover:bg-emeraldPrecision/95 fluid-transition">
+                <span class="pl-2">Instalar</span>
+                <span class="btn-circle w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">→</span>
+              </button>
+
+              <!-- Banner Gráfico de Funciones + Carrusel Capturas -->
+              <div class="flex gap-2 overflow-x-auto pb-1">
+                <div class="w-44 shrink-0 aspect-[1024/500] rounded-xl bg-ink p-3 flex flex-col justify-center">
+                  <span class="text-[9px] font-mono text-emeraldPrecision uppercase">1024 × 500</span>
+                  <span class="text-xs font-bold text-white leading-tight mt-0.5">Mapas 100% Offline</span>
+                </div>
+                <div class="w-16 shrink-0 aspect-[9/16] rounded-xl bg-alabaster ring-1 ring-black/[0.08] p-1.5 flex flex-col justify-end">
+                  <div class="h-10 rounded bg-emeraldPrecision/20"></div>
+                </div>
+                <div class="w-16 shrink-0 aspect-[9/16] rounded-xl bg-alabaster ring-1 ring-black/[0.08] p-1.5 flex flex-col justify-end">
+                  <div class="h-10 rounded bg-ink/10"></div>
+                </div>
+              </div>
+
+              <!-- Descripción breve en vivo -->
+              <div class="space-y-1">
+                <p class="text-xs font-bold text-ink">Acerca de esta aplicación</p>
+                <p id="mock-short" class="text-xs text-stone leading-relaxed">Planifica rutas a pie sin cobertura y guarda tus trayectos favoritos.</p>
+              </div>
+
+              <!-- Seguridad de los datos -->
+              <div class="p-3 rounded-xl bg-alabaster ring-1 ring-black/[0.06] space-y-1.5 text-[11px] text-stone">
+                <p class="font-bold text-ink text-xs">Seguridad de los datos</p>
+                <p>• Los datos se cifran en tránsito (HTTPS).</p>
+                <p>• Puedes solicitar que se eliminen los datos.</p>
+              </div>
+
+              <!-- Desplegable DSA UE -->
+              <details class="p-3 rounded-xl bg-alabaster ring-1 ring-black/[0.06] text-[11px] text-stone cursor-pointer">
+                <summary class="font-bold text-ink text-xs select-none">Información del comerciante (UE)</summary>
+                <div class="mt-2 space-y-1 pt-2 border-t border-black/[0.06]">
+                  <p><strong class="text-ink">Entidad:</strong> RutaFácil Labs S.L.</p>
+                  <p><strong class="text-ink">Dirección:</strong> C/ Balmes 145, Barcelona, ES</p>
+                  <p><strong class="text-ink">Contacto:</strong> soporte@rutafacil.app</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer minimalista -->
+  <footer class="border-t border-black/[0.06] py-8 text-center text-xs text-stone">
+    <p>Guía Maestra de Publicación en Google Play Store · Actualizada a requisitos vigentes 2026.</p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT VANILLA PURO (ESTADO, CHECKLIST, ASO, TABS)
+       ========================================================= -->
+  <script>
+    // Estado persistente en localStorage
+    const STORAGE_KEY = 'gplay_guide_2026_state_v1';
+    let state = {
+      accountType: 'personal', // 'personal' | 'org'
+      checked: {},
+    };
+
+    // Pestañas activas por fase
+    const activeTabs = {
+      f2: 'gradle',
+      f4: 'access',
+      f5: 'recruit',
+    };
+
+    // Datos de etapas de Rollout (Fase 6)
+    const rolloutStages = [
+      {
+        title: 'Día 1 · Despliegue inicial al 10%',
+        badge: 'Validación en vivo',
+        desc: 'Verifica que los pagos in-app, el inicio de sesión y las notificaciones funcionan en dispositivos reales fuera de tu entorno de prueba. Revisa Crashlytics y Android Vitals a las 24 horas.',
+      },
+      {
+        title: 'Día 3 · Escalado al 25%',
+        badge: 'Tráfico moderado',
+        desc: 'Si la tasa de crashes está por debajo del 1.09% y los ANR por debajo del 0.47%, sube al 25%. Comprueba las primeras reseñas de usuarios en Play Console.',
+      },
+      {
+        title: 'Día 5 · Mitad de audiencia (50%)',
+        badge: 'Estabilidad confirmada',
+        desc: 'Valida que tu backend/API soporta el aumento de carga y que no aparecen errores específicos en fabricantes concretos (Samsung, Xiaomi, Oppo).',
+      },
+      {
+        title: 'Día 7 · Disponibilidad total al 100%',
+        badge: 'Lanzamiento completado',
+        desc: '¡Enhorabuena! Tu aplicación ya está disponible para todos los usuarios. Mantén activas las alertas por correo de Android Vitals para futuras versiones.',
+      },
+    ];
+
+    // Cargar estado guardado
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.accountType = parsed.accountType === 'org' ? 'org' : 'personal';
+            state.checked = parsed.checked || {};
+          }
+        }
+      } catch (e) {
+        // Ignorar errores de almacenamiento en modos restringidos
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Cambiar tipo de cuenta (Personal vs Organización)
+    function setAccountType(type) {
+      state.accountType = type;
+      saveState();
+
+      const btnPersonal = document.getElementById('btn-account-personal');
+      const btnOrg = document.getElementById('btn-account-org');
+      const summaryNote = document.getElementById('account-summary-note');
+      const hudTimeline = document.getElementById('hud-timeline');
+      const hudTimelineSub = document.getElementById('hud-timeline-sub');
+      const f1Label = document.getElementById('f1-2-label');
+      const badgeF5 = document.getElementById('badge-f5-req');
+      const f5Card2Tag = document.getElementById('f5-card2-tag');
+
+      const personalOnlyItems = ['item-f5-2', 'item-f5-3', 'item-f5-4'];
+
+      if (type === 'personal') {
+        btnPersonal.className = 'px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold fluid-transition bg-white text-ink shadow-sm';
+        btnOrg.className = 'px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold fluid-transition text-stone hover:text-ink';
+        summaryNote.textContent = '25 USD · Requiere prueba cerrada de 12 testers × 14 días · Plazo: 21–28 días';
+        hudTimeline.textContent = '21–28 días';
+        hudTimelineSub.textContent = 'Incluye 14 días de prueba cerrada';
+        hudTimelineSub.className = 'text-xs text-amberAlert font-medium mt-1';
+        f1Label.innerHTML = 'Elegir <strong>Cuenta Personal</strong> (sin D-U-N-S, requiere 12 testers × 14 días).';
+        badgeF5.textContent = 'Obligatoria en Cuenta Personal';
+        badgeF5.className = 'font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-amberAlert/10 text-amberAlert';
+        f5Card2Tag.textContent = 'PASO 2 · OBLIGATORIO (PERSONAL)';
+        f5Card2Tag.className = 'font-mono text-[11px] text-amberAlert font-semibold';
+        personalOnlyItems.forEach((id) => document.getElementById(id).classList.remove('opacity-45'));
+      } else {
+        btnOrg.className = 'px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold fluid-transition bg-white text-ink shadow-sm';
+        btnPersonal.className = 'px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold fluid-transition text-stone hover:text-ink';
+        summaryNote.textContent = '25 USD · Requiere número D-U-N-S gratuito · SIN requisito de 12 testers · Plazo: 5–10 días';
+        hudTimeline.textContent = '5–10 días';
+        hudTimelineSub.textContent = 'Exenta de prueba cerrada (vía D-U-N-S)';
+        hudTimelineSub.className = 'text-xs text-emeraldPrecision font-medium mt-1';
+        f1Label.innerHTML = 'Elegir <strong>Cuenta de Organización</strong> y obtener número <strong>D-U-N-S</strong> gratuito.';
+        badgeF5.textContent = 'Opcional en Organización (Exenta)';
+        badgeF5.className = 'font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-emeraldPrecision/10 text-emeraldPrecision';
+        f5Card2Tag.textContent = 'PASO 2 · OPCIONAL (ORGANIZACIÓN)';
+        f5Card2Tag.className = 'font-mono text-[11px] text-emeraldPrecision font-semibold';
+        personalOnlyItems.forEach((id) => document.getElementById(id).classList.add('opacity-45'));
+      }
+
+      updateProgressUI();
+    }
+
+    // Marcar / desmarcar checklist
+    function toggleCheck(id) {
+      state.checked[id] = !state.checked[id];
+      saveState();
+      renderChecks();
+      updateProgressUI();
+    }
+
+    function renderChecks() {
+      document.querySelectorAll('.check-item').forEach((el) => {
+        const id = el.getAttribute('data-id');
+        el.setAttribute('data-checked', state.checked[id] ? 'true' : 'false');
+      });
+    }
+
+    function updateProgressUI() {
+      const items = Array.from(document.querySelectorAll('.check-item'));
+      // En cuenta organización, f5-2, f5-3, f5-4 son opcionales
+      const activeItems = items.filter((el) => {
+        const id = el.getAttribute('data-id');
+        if (state.accountType === 'org' && ['f5-2', 'f5-3', 'f5-4'].includes(id)) return false;
+        return true;
+      });
+
+      const total = activeItems.length;
+      const done = activeItems.filter((el) => state.checked[el.getAttribute('data-id')]).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('hud-done').textContent = done;
+      document.getElementById('hud-total').textContent = `/ ${total} pasos`;
+      document.getElementById('hud-bar').style.width = `${pct}%`;
+      document.getElementById('nav-progress-pct').textContent = `${pct}%`;
+    }
+
+    // Reinicio seguro sin confirm() nativo
+    let resetArmed = false;
+    let resetTimer = null;
+    function handleResetClick() {
+      const btn = document.getElementById('btn-reset-progress');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = '¿Seguro? Pulsa de nuevo';
+        btn.classList.add('text-crimsonError', 'font-bold');
+        resetTimer = setTimeout(() => {
+          resetArmed = false;
+          btn.textContent = 'Reiniciar';
+          btn.classList.remove('text-crimsonError', 'font-bold');
+        }, 3500);
+      } else {
+        clearTimeout(resetTimer);
+        resetArmed = false;
+        btn.textContent = 'Reiniciar';
+        btn.classList.remove('text-crimsonError', 'font-bold');
+        state.checked = {};
+        saveState();
+        renderChecks();
+        updateProgressUI();
+        showToast('Progreso reiniciado');
+      }
+    }
+
+    // Cambio de pestañas en fases 2, 4 y 5
+    function switchTab(phase, tabName) {
+      activeTabs[phase] = tabName;
+      const panels = document.querySelectorAll(`[id^="panel-${phase}-"]`);
+      const tabs = document.querySelectorAll(`[id^="tab-${phase}-"]`);
+
+      panels.forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`panel-${phase}-${tabName}`).classList.remove('hidden');
+
+      tabs.forEach((t) => {
+        t.classList.remove('bg-white', 'text-ink', 'shadow-sm');
+        t.classList.add('text-stone');
+      });
+      const activeBtn = document.getElementById(`tab-${phase}-${tabName}`);
+      activeBtn.classList.add('bg-white', 'text-ink', 'shadow-sm');
+      activeBtn.classList.remove('text-stone');
+
+      // Ocultar botón copiar en matriz visual de Data Safety
+      if (phase === 'f4') {
+        const copyBtn = document.getElementById('copy-btn-f4');
+        copyBtn.style.visibility = tabName === 'safety' ? 'hidden' : 'visible';
+      }
+    }
+
+    // Copiar contenido usando document.execCommand('copy') para compatibilidad en iFrames
+    function copyActiveTab(phase) {
+      const tab = activeTabs[phase];
+      const el = document.getElementById(`code-${phase}-${tab}`);
+      if (!el) return;
+      const text = el.innerText;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado ✓');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Laboratorio ASO en vivo + Sincronización con Mockup Final
+    const FORBIDDEN_REGEX = /\b(gratis|gratuito|free|#1|nº1|mejor|best|descarga ya|download now|oferta|top 1)\b/gi;
+    const EMOJI_REGEX = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+
+    function evaluateAso() {
+      const title = document.getElementById('aso-title').value;
+      const shortDesc = document.getElementById('aso-short').value;
+      const fullDesc = document.getElementById('aso-full').value;
+
+      // Actualizar contadores
+      updateCounter('count-title', title.length, 30);
+      updateCounter('count-short', shortDesc.length, 80);
+      updateCounter('count-full', fullDesc.length, 4000);
+
+      // Sincronizar con Mockup Final
+      document.getElementById('mock-title').textContent = title.trim() || 'Tu App Android';
+      document.getElementById('mock-short').textContent = shortDesc.trim() || 'Añade una descripción breve clara y concisa.';
+
+      // Evaluar infracciones
+      const issues = [];
+      if (title.length > 30) issues.push('El título supera el límite estricto de 30 caracteres.');
+      if (shortDesc.length > 80) issues.push('La descripción breve supera los 80 caracteres.');
+      if (fullDesc.length > 4000) issues.push('La descripción completa supera los 4.000 caracteres.');
+
+      const combinedHeader = `${title} ${shortDesc}`;
+      const forbiddenMatches = combinedHeader.match(FORBIDDEN_REGEX);
+      if (forbiddenMatches) {
+        const unique = [...new Set(forbiddenMatches.map((w) => `"${w}"`))].join(', ');
+        issues.push(`Palabras promocionales prohibidas por Google Play: ${unique}.`);
+      }
+      if (EMOJI_REGEX.test(combinedHeader)) {
+        issues.push('Evita emojis en el Título o Descripción breve (motivo frecuente de rechazo de metadatos).');
+      }
+      if (/[A-ZÁÉÍÓÚ]{6,}/.test(combinedHeader)) {
+        issues.push('Detectado abuso de MAYÚSCULAS en el título o descripción breve.');
+      }
+
+      const alertBox = document.getElementById('aso-alerts');
+      const okBox = document.getElementById('aso-ok');
+
+      if (issues.length > 0) {
+        alertBox.innerHTML = `<p class="font-bold mb-1">⚠ Infracciones detectadas (riesgo de rechazo):</p>` + issues.map((i) => `<p>• ${i}</p>`).join('');
+        alertBox.classList.remove('hidden');
+        okBox.classList.add('hidden');
+      } else {
+        alertBox.classList.add('hidden');
+        okBox.classList.remove('hidden');
+      }
+    }
+
+    function updateCounter(id, current, max) {
+      const el = document.getElementById(id);
+      el.textContent = `${current} / ${max}`;
+      if (current > max) {
+        el.className = 'font-mono text-crimsonError font-bold';
+      } else {
+        el.className = 'font-mono text-stone';
+      }
+    }
+
+    function loadAsoPreset(type) {
+      if (type === 'bad') {
+        document.getElementById('aso-title').value = 'RUTAFÁCIL #1 MEJOR MAPA GRATIS 🔥';
+        document.getElementById('aso-short').value = 'DESCARGA YA la MEJOR app de mapas GRATIS del mundo para senderismo sin internet!!';
+      } else {
+        document.getElementById('aso-title').value = 'RutaFácil: Mapas Offline';
+        document.getElementById('aso-short').value = 'Planifica rutas a pie sin cobertura y guarda tus trayectos favoritos.';
+      }
+      evaluateAso();
+    }
+
+    // Selector de etapa de Rollout (Fase 6)
+    function selectRollout(index) {
+      rolloutStages.forEach((_, i) => {
+        const btn = document.getElementById(`rollout-btn-${i}`);
+        if (i === index) {
+          btn.className = 'p-3 rounded-2xl bg-ink text-white text-center fluid-transition';
+        } else {
+          btn.className = 'p-3 rounded-2xl bg-alabaster text-ink ring-1 ring-black/[0.06] hover:bg-black/[0.04] text-center fluid-transition';
+        }
+      });
+      const stage = rolloutStages[index];
+      document.getElementById('rollout-title').textContent = stage.title;
+      document.getElementById('rollout-badge').textContent = stage.badge;
+      document.getElementById('rollout-desc').textContent = stage.desc;
+    }
+
+    // Toast notification
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Menú móvil
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // IntersectionObserver para animaciones de revelación suaves
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Inicialización
+    loadState();
+    renderChecks();
+    setAccountType(state.accountType);
+    evaluateAso();
+  </script>
+</body>
+</html>
